@@ -9,7 +9,7 @@ redirect_from:
 
 {% include base_path %}
 
-<a href="{{ base_path }}/files/NicholasRoyCV(2026).pdf" class="btn btn--primary" download>Download CV (PDF)</a>
+<a href="{{ base_path }}/files/NicholasRoyCV(2026).pdf" class="btn btn--primary" download>Download CV (PDF)</a> <a href="{{ base_path }}/files/Roy_Resume%20(December%202026).pdf" class="btn btn--primary" download>Download Resume (PDF)</a>
 
 Education
 ======
