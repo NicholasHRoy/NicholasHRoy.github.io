@@ -20,17 +20,13 @@ Education
 
 Professional Experience
 ======
-**Policy Advisor, U.S. Climate Alliance**, Washington, D.C. (May 2026-present)
+**Policy Advisor on Climate Finance, Pricing Carbon, and Valuing Damages, U.S. Climate Alliance**, Washington, D.C. (May 2026-present)
 
-Advising a coalition of 24 states on policy for climate finance, carbon pricing, and valuing greenhouse gas damages.
-
-* Synthesizing lessons learned from state implementation of IRA and IIJA to strategize Congressional engagement
-* Facilitating monthly meetings for state-level staff implementing direct pay tax credits and CPRG grants
-* Advising states on navigating litigation to reinstate federal funds for Solar for All, GGRF, and cancelled DOE grants
-* Convening states exploring sectoral expansion and cross-jurisdictional linkage of existing cap-and-invest programs
-* Creating programming and toolkits for financing buildings, transportation, and industry decarbonization through instruments such as geothermal heat pump tax credits, vehicle feebate structures, and large load tariffs
-* Maintaining a policy database and federal funding trackers to quantify the impacts of state-led climate action
-* Developing a tracker of federal and state appropriations, funding, and project deployment
+* Supporting a team of 7 sector leads on all matters related to climate finance and carbon pricing for Alliance states
+* Synthesizing experiences from states on implementing federal climate policy
+* Conducting meetings between state-level staff leading implementation to facilitate peer-to-peer learning
+* Creating programming and toolkits for financing buildings, transportation, and industry decarbonization
+* Maintaining policy database and federal funding trackers to quantify impacts of state-led climate action
 
 **Resources for the Future (RFF)**, Washington, D.C. (June 2019-May 2026)
 
