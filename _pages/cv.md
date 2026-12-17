@@ -34,8 +34,8 @@ Advising a coalition of 24 states on policy for climate finance, carbon pricing,
 
 **Resources for the Future (RFF)**, Washington, D.C. (June 2019-May 2026)
 
-* **January 2025-May 2026:** Research Associate
-* **January 2023-December 2024:** Senior Research Analyst
+* **January 2024-May 2026:** Research Associate
+* **January 2023-December 2023:** Senior Research Analyst
 * **June 2019-December 2022:** Research Assistant
 
 Informed policymakers on modeled economic impacts of climate and energy policy proposals.
