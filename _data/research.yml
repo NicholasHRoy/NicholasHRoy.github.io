@@ -20,6 +20,12 @@
   type: journal
   venue: Science
 
+- title: "Leveraging the Inflation Reduction Act to Achieve 80x30 in the US Electricity Sector"
+  url: "https://www.rff.org/publications/journal-articles/leveraging-the-inflation-reduction-act-to-achieve-80x30-in-the-us-electricity-sector/"
+  year: 2024
+  type: journal
+  venue: Economics of Energy & Environmental Policy
+
 - title: "Power Sector Impacts of the Inflation Reduction Act of 2022"
   url: "https://iopscience.iop.org/article/10.1088/1748-9326/ad0d3b"
   year: 2024
@@ -33,6 +39,13 @@
   venue: Science
 
 # WORKING PAPERS
+# Forthcoming: no url yet, so it renders without a link. Add url and drop status once published.
+- title: "Industrial Decarbonization in Washington State: No-Cost Allocations and Policy Opportunities"
+  year: 2026
+  type: working-paper
+  venue: RFF
+  status: forthcoming
+
 - title: "Considerations for Washington's Linkage Negotiations with California and Quebec"
   url: "https://www.rff.org/publications/reports/considerations-for-washingtons-linkage-negotiations-with-california-and-quebec/"
   year: 2025
@@ -63,14 +76,14 @@
   type: working-paper
   venue: RFF
 
-- title: "How Facility-Specific Emissions Caps Affect the California Carbon Market?"
+- title: "How Would Facility-Specific Emissions Caps Affect the California Carbon Market?"
   url: "https://www.rff.org/publications/reports/how-would-facility-specific-emissions-caps-affect-the-california-carbon-market/"
   year: 2023
   type: working-paper
   venue: RFF
 
 - title: "Beyond Clean Energy: The Financial Incidence and Health Effects of the IRA"
-  url: "https://www.rff.org/publications/issue-briefs/retail-electricity-rates-under-the-inflation-reduction-act-of-2022/"
+  url: "https://www.rff.org/publications/reports/beyond-clean-energy-the-financial-incidence-and-health-effects-of-the-ira/"
   year: 2022
   type: working-paper
   venue: RFF
