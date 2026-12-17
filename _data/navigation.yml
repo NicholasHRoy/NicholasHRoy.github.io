@@ -1,10 +1,10 @@
 # main links
 main:
+  - title: "CV"
+    url: /cv/
+
   - title: "Research"
     url: /research/
 
   - title: "Media Interviews"
     url: /media/
-
-  - title: "CV"
-    url: /cv/
