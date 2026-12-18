@@ -27,6 +27,7 @@
     return entries.filter(function (item) { return !item.hidden; });
   }
 
+  var nowT = 0; // where the list is now, as a fraction of the timeline
   // Move the bar to the date of the item at the top of the list, and mark its year.
   function mark() {
     var line = pinned() + 4, list = shown(), current = list[0];
@@ -35,6 +36,7 @@
       current = list[i];
     }
     if (!current) return;
+    nowT = parseFloat(current.dataset.t) || 0;
     rail.style.setProperty("--now", current.dataset.t);
     var year = current.closest(".year").dataset.year;
     stops.forEach(function (b) {
@@ -82,15 +84,23 @@
   }
 
   function goTo(item, smooth) {
-    var y = item.getBoundingClientRect().top + window.scrollY - pinned() - 14;
+    // Measure from where the heading sits once it is pinned. Before that (a phone at the top of
+    // the page, with the biography above the feed) its present position would land far too high.
+    var under = (parseFloat(getComputedStyle(head).top) || 0) + head.offsetHeight;
+    var y = item.getBoundingClientRect().top + window.scrollY - under - 14;
     window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "auto" : "instant" });
   }
 
   // A point on the timeline is a date: go to the first item published on or before it.
   function scrub(clientY, smooth) {
-    var r = rail.getBoundingClientRect(), list = shown();
+    var r = rail.getBoundingClientRect();
+    seek((clientY - r.top) / r.height, smooth);
+  }
+  function seek(t, smooth) {
+    var list = shown();
     if (!list.length) return;
-    var t = Math.min(1, Math.max(0, (clientY - r.top) / r.height)), target = list[list.length - 1];
+    t = Math.min(1, Math.max(0, t));
+    var target = list[list.length - 1];
     for (var i = 0; i < list.length; i++) {
       if (parseFloat(list[i].dataset.t) >= t - 0.5 / (list.length + 6)) { target = list[i]; break; }
     }
@@ -127,16 +137,17 @@
     });
   });
 
-  // Pointer and touch: tap a spot to jump there, or slide along the timeline to scrub the list.
+  // Pointer and touch: tap a spot to jump there. Sliding moves through the list from where it
+  // is now, by the distance the finger travels, so putting a thumb down never jumps the page.
   var drag = null;
   rail.addEventListener("pointerdown", function (ev) {
-    drag = { y: ev.clientY, moved: false };
+    drag = { y: ev.clientY, t: nowT, h: rail.getBoundingClientRect().height, moved: false };
     try { rail.setPointerCapture(ev.pointerId); } catch (e) {}
   });
   rail.addEventListener("pointermove", function (ev) {
     if (!drag) return;
     if (Math.abs(ev.clientY - drag.y) > 5) drag.moved = true;
-    if (drag.moved) scrub(ev.clientY, false);
+    if (drag.moved) seek(drag.t + (ev.clientY - drag.y) / drag.h, false);
   });
   rail.addEventListener("pointerup", function (ev) {
     if (drag && !drag.moved) scrub(ev.clientY, true);
