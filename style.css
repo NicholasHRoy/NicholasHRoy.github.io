@@ -104,8 +104,10 @@ p { margin: 0; }
 @media (min-width: 60rem) {
   .frame { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 3rem; }
   .bio {
-    position: sticky; top: calc(var(--top-h) + 1.5rem); align-self: start;
-    max-height: calc(100vh - var(--top-h) - 2rem); overflow-y: auto;
+    /* Pinned beside the feed. It must never be a scroll area of its own: that traps the
+       mouse wheel. If it is taller than the window, script.js sets --bio-top so it pins
+       by its bottom edge instead. */
+    position: sticky; top: var(--bio-top, calc(var(--top-h) + 1.5rem)); align-self: start;
     padding-right: 0.25rem;
   }
 }

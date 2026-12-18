@@ -15,8 +15,13 @@
   function pinned() {
     return head.getBoundingClientRect().top + head.offsetHeight;
   }
+  var bio = document.querySelector(".bio"), top = document.querySelector(".top");
   function measure() {
     root.style.setProperty("--head-h", head.offsetHeight + "px");
+    // A biography taller than the window pins by its bottom edge, so all of it can be reached
+    // by scrolling the page.
+    var under = top.offsetHeight + 24, room = window.innerHeight - bio.offsetHeight - 16;
+    root.style.setProperty("--bio-top", Math.min(under, room) + "px");
   }
   function shown() {
     return entries.filter(function (item) { return !item.hidden; });
