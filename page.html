@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} | {{NAME}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+{{HEAD}}
+<link rel="stylesheet" href="{{BASE}}fonts.css">
+<link rel="stylesheet" href="{{BASE}}style.css">
+</head>
+<body>
+<header class="top">
+  <a class="top-name" href="{{BASE}}">{{NAME}}</a>
+  <nav aria-label="Downloads">
+    <a href="{{BASE}}{{RESUME_PDF}}" download>Resume</a>
+    <a href="{{BASE}}{{CV_PDF}}" download>CV</a>
+  </nav>
+</header>
+<main class="old">
+{{NOTE}}
+  <h1>{{TITLE}}</h1>
+{{BODY}}
+  <footer>© 2026 {{NAME}} · {{LOCATION}}</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,257 @@
+/* Off-white page, near-black text, one moss-green header band. From the OpenCPAL
+   branding guide: blue for the years, and a colour for each kind of work.
+   Layout: a pinned biography column beside a scrolling feed of work, split 4/8,
+   held together by thin rules. Years sit in a narrow rail to the left of each list. */
+:root {
+  --paper: #f3f5f4;   /* the slight off-white */
+  --box: #ffffff;
+  --focus: #5c61af;   /* periwinkle */
+  --ink: #141414;     /* text stays near black */
+  --muted: #474b49;
+  --rule: #c7cdca;
+  --band: #465040;    /* moss: the header band, the only green on the page */
+  --on-band: #ffffff;
+  --band-mark: #a9b89d;
+  --time: #1b3f62;    /* harbor deep: years on the timeline, fading with age */
+  --t-journal: #9d4742; --t-working-paper: #e6956c; --t-issue-brief: #cfa34e;
+  --t-blog: #5c61af; --t-public-comment: #6b3f22; --t-media: #92a285;
+  --font-body: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --rail: 4.25rem;
+  --title: 1.5rem;
+  --top-h: 3.6rem;    /* height of the header band; the feed heading sticks just below it */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #141615;
+    --box: #1c1f1e;
+    --focus: #a9adf0;
+    --ink: #eef0ef;
+    --muted: #b4bab7;
+    --rule: #343a37;
+    --band: #2f382b;
+    --on-band: #ffffff;
+    --band-mark: #a9b89d;
+    --time: #8fb3d6;
+    --t-journal: #d2736b; --t-working-paper: #e6956c; --t-issue-brief: #cfa34e;
+    --t-blog: #8f93d6; --t-public-comment: #b07a52; --t-media: #92a285;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #141615;
+    --box: #1c1f1e;
+    --focus: #a9adf0;
+    --ink: #eef0ef;
+    --muted: #b4bab7;
+    --rule: #343a37;
+    --band: #2f382b;
+    --on-band: #ffffff;
+    --band-mark: #a9b89d;
+    --time: #8fb3d6;
+    --t-journal: #d2736b; --t-working-paper: #e6956c; --t-issue-brief: #cfa34e;
+    --t-blog: #8f93d6; --t-public-comment: #b07a52; --t-media: #92a285;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 var(--font-body);
+}
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+h2, h3, h4, h5 { margin: 0; font-weight: 600; text-wrap: balance; }
+ul { margin: 0; padding: 0; list-style: none; }
+p { margin: 0; }
+
+.label {
+  font: 500 0.75rem/1.4 var(--font-data);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Top bar */
+.top {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding: 0.8rem max(1.25rem, calc((100% - 78rem) / 2 + 1.25rem));
+  min-height: var(--top-h); align-items: center;
+  background: var(--band); color: var(--on-band);
+}
+.top a:hover { color: var(--on-band); text-decoration: underline; }
+/* The name and the feed heading share one size */
+.top-name { font-size: var(--title); line-height: 1.2; font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0.1rem 1.25rem; }
+.top nav a { text-decoration: none; font-weight: 500; white-space: nowrap; }
+.top nav a::before { content: "\2193\00a0"; color: var(--band-mark); }
+
+/* Frame */
+.frame {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  max-width: 78rem; margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+@media (min-width: 60rem) {
+  .frame { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 3rem; }
+  .bio {
+    position: sticky; top: calc(var(--top-h) + 1.5rem); align-self: start;
+    max-height: calc(100vh - var(--top-h) - 2rem); overflow-y: auto;
+    padding-right: 0.25rem;
+  }
+}
+
+/* Biography column */
+.bio { display: flex; flex-direction: column; gap: 1rem; }
+/* Photo and tagline scale together with the width of the column (cqw = 1% of it), so the
+   tagline always breaks into the same three nearly full lines beside the photo. */
+.intro { container-type: inline-size; max-width: 30rem; }
+.intro-row { display: flex; align-items: center; gap: 4cqw; }
+.portrait { flex: none; width: 21.5cqw; height: 21.5cqw; border-radius: 4px; object-fit: cover; display: block; }
+.tagline {
+  flex: 1; min-width: 0; font-size: 5.45cqw; line-height: 1.28; font-weight: 500; letter-spacing: -0.01em;
+  text-align: justify;
+}
+.bio-text { max-width: 38rem; }
+.contact { display: grid; gap: 0.3rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.contact li { display: flex; align-items: center; gap: 0.45rem; }
+.contact a { overflow-wrap: anywhere; }
+.links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.links a { text-decoration: none; }
+.links a { display: inline-flex; align-items: center; gap: 0.45rem; }
+.links i, .contact i { width: 1.15em; text-align: center; font-size: 1.05em; }
+.links a:hover { text-decoration: underline; }
+
+/* Feed */
+.feed { display: flex; flex-direction: column; gap: 3rem; min-width: 0; }
+/* The heading and filter stay in view while the list scrolls under them */
+.feed-head {
+  position: sticky; top: var(--top-h); z-index: 4;
+  padding-top: 1rem; margin-top: -1rem;
+  background: var(--paper); border-bottom: 1px solid var(--rule);
+}
+.feed h2 { font-size: var(--title); line-height: 1.2; letter-spacing: -0.015em; margin-bottom: 0.5rem; }
+.entries { display: grid; gap: 0.85rem; }
+.entry { display: grid; gap: 0.1rem; }
+.entry[hidden] { display: none; }
+/* Titles are plain body text; the underline is what sets them apart */
+.entry-title { font-weight: 400; line-height: 1.4; text-wrap: pretty; }
+.entry-meta { padding-left: 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
+
+/* The list sits beside a narrow rail that holds the year timeline */
+.feed-body { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: 0.75rem; }
+.year {
+  scroll-margin-top: calc(var(--top-h) + var(--head-h, 6rem));
+  padding: 1rem 0; border-top: 1px solid var(--rule);
+}
+.year:first-child { border-top: 0; }
+.year[hidden] { display: none; }
+/* A dated note between years, in the timeline's blue */
+.feed-note {
+  padding: 0.8rem 0 0.8rem 0.9rem; border-top: 1px solid var(--rule);
+  box-shadow: inset 3px 0 0 var(--time); color: var(--muted); font-style: italic; max-width: none;
+}
+.feed-note-when { font-style: normal; font-weight: 600; color: var(--time); }
+.year h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Feed filter: plain text tabs on one rule */
+.tabs { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-bottom: -1px; }
+.tab {
+  font: 500 0.8125rem/1.3 var(--font-body); color: var(--muted);
+  padding: 0.25rem 0 0.4rem; border: 0; border-bottom: 2px solid transparent;
+  background: none; cursor: pointer;
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tab { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+/* One colour per kind of work, shown as a dot on the filter and on each item */
+.dot { flex: none; display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--muted); }
+.entry-meta .dot { margin-right: 0.45rem; }
+[data-type="journal"] .dot, [data-filter="journal"] .dot { background: var(--t-journal); }
+[data-type="working-paper"] .dot, [data-filter="working-paper"] .dot { background: var(--t-working-paper); }
+[data-type="issue-brief"] .dot, [data-filter="issue-brief"] .dot { background: var(--t-issue-brief); }
+[data-type="blog"] .dot, [data-filter="blog"] .dot { background: var(--t-blog); }
+[data-type="public-comment"] .dot, [data-filter="public-comment"] .dot { background: var(--t-public-comment); }
+[data-type="media"] .dot, [data-filter="media"] .dot { background: var(--t-media); }
+.tab[data-filter="journal"][aria-pressed="true"] { border-bottom-color: var(--t-journal); }
+.tab[data-filter="working-paper"][aria-pressed="true"] { border-bottom-color: var(--t-working-paper); }
+.tab[data-filter="issue-brief"][aria-pressed="true"] { border-bottom-color: var(--t-issue-brief); }
+.tab[data-filter="blog"][aria-pressed="true"] { border-bottom-color: var(--t-blog); }
+.tab[data-filter="public-comment"][aria-pressed="true"] { border-bottom-color: var(--t-public-comment); }
+.tab[data-filter="media"][aria-pressed="true"] { border-bottom-color: var(--t-media); }
+
+footer { padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9375rem; }
+
+@media (max-width: 30rem) {
+  :root { --rail: 3.4rem; }
+  :root { --title: 1.25rem; }
+}
+
+.entry-meta strong { font-weight: 600; color: var(--ink); }
+
+/* Timeline: the feed in miniature down the rail, newest at the top, filling the screen below
+   the pinned bars. Each item is a dot in its kind's colour on one vertical line, evenly spaced
+   and in order; year labels mark where each year begins; a bar marks where the reader is.
+   --t is the position along the line (0 top, 1 bottom); --age fades the blue of older years. */
+.timeline {
+  position: sticky; top: calc(var(--top-h) + var(--head-h, 6rem) + 1.1rem); align-self: start;
+  height: calc(100vh - var(--top-h) - var(--head-h, 6rem) - 2.4rem);
+  height: calc(100dvh - var(--top-h) - var(--head-h, 6rem) - 2.4rem);
+  min-height: 14rem;
+  --pt: 0.44rem; --axis: 0.4rem;
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: ns-resize;
+}
+.timeline::before { content: ""; position: absolute; left: calc(var(--axis) - 0.5px); top: 0; bottom: 0; width: 1px; background: var(--rule); }
+.timeline button {
+  position: absolute; left: 0; right: 0; top: calc(var(--t) * 100%);
+  padding: 0 0 0 1.05rem; border: 0; background: none; cursor: pointer;
+  text-align: left;
+  font: 500 0.75rem/1 var(--font-data); font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--time) calc(100% - var(--age, 0) * 55%), var(--paper));
+}
+.timeline button::before { content: ""; position: absolute; left: 0; top: 50%; width: 0.8rem; height: 1px; background: currentColor; }
+.timeline button[hidden] { display: none; }
+.timeline button[aria-current="true"] { color: var(--time); font-weight: 600; }
+.pt {
+  position: absolute; left: var(--axis); top: calc(var(--t) * 100%); width: var(--pt); height: var(--pt);
+  margin: calc(var(--pt) / -2) 0 0 calc(var(--pt) / -2); border-radius: 50%; background: var(--muted); pointer-events: none;
+}
+.pt[hidden] { display: none; }
+.pt[data-type="journal"] { background: var(--t-journal); }
+.pt[data-type="working-paper"] { background: var(--t-working-paper); }
+.pt[data-type="issue-brief"] { background: var(--t-issue-brief); }
+.pt[data-type="blog"] { background: var(--t-blog); }
+.pt[data-type="public-comment"] { background: var(--t-public-comment); }
+.pt[data-type="media"] { background: var(--t-media); }
+.pt.undated { background: var(--paper); border: 1px solid var(--muted); }
+.gap {
+  position: absolute; left: var(--axis); top: calc(var(--t) * 100%); transform: translate(-50%, -50%);
+  padding: 0.1rem 0; background: var(--paper); color: var(--ink);
+  font: normal 700 1.15rem/1 var(--font-body); pointer-events: none;
+}
+.now {
+  position: absolute; left: 1.05rem; top: calc(var(--now, 0) * 100%);
+  width: 0; height: 0; margin-top: -0.3rem; pointer-events: none;
+  border: 0.3rem solid transparent; border-right-color: var(--ink); border-left-width: 0;
+}
+@media (max-width: 23rem) { :root { --title: 1.0625rem; } .top nav { gap: 0.1rem 0.8rem; } }
+
+/* Pages kept at the previous site's addresses (cv/, research/, media/) */
+.old { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; display: grid; gap: 1.25rem; }
+.old h1 { margin: 0; font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.015em; }
+.old h2 { font-size: 1.125rem; margin: 0.75rem 0 0.6rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
+.old-note { padding: 0.7rem 0.9rem; background: var(--box); border: 1px solid var(--rule); font-size: 0.9375rem; }
+.old section { display: grid; gap: 0.5rem; }
+.old section > ul, .old section ul ul { display: grid; gap: 0.4rem; padding-left: 1.1rem; list-style: square; }
+.old .entries { padding-left: 0; list-style: none; }
+.old.wide { max-width: 78rem; }

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{NAME}}</title>
+<meta name="claude:search" content="Personal website of a climate and energy policy analyst. One page with a short biography beside a single feed of policy publications and media interviews, newest first, with a clickable year timeline down its left edge and a colour-coded filter for each kind of work, plus resume and CV downloads in the header. Off-white with a moss green header band and a colour for each kind of work, grotesk type, thin rules, with a dark theme.">
+<meta name="description" content="{{TAGLINE}}">
+<link rel="canonical" href="https://www.nicholasroy.info/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23465040'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23fff'%3ENR%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="top-name" href="#top">{{NAME}}</a>
+  <nav aria-label="Downloads">
+    <a href="{{RESUME_PDF}}"{{DOWNLOAD}}>Resume</a>
+    <a href="{{CV_PDF}}"{{DOWNLOAD}}>CV</a>
+  </nav>
+</header>
+
+<div class="frame" id="top">
+  <aside class="bio">
+    <div class="intro">
+      <div class="intro-row">
+        <img class="portrait" src="img/profile.jpg" alt="Portrait of {{NAME}}" width="480" height="480">
+        <p class="tagline">{{TAGLINE}}</p>
+      </div>
+    </div>
+    <p class="bio-text">{{BIO}}</p>
+    <ul class="contact">
+      <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{LOCATION}}</li>
+      <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:{{EMAIL}}" aria-label="Email {{EMAIL}}">{{EMAIL}}</a></li>
+    </ul>
+    <ul class="links">
+{{LINKS}}
+    </ul>
+  </aside>
+
+  <main class="feed">
+    <section id="feed" aria-labelledby="h-feed">
+      <div class="feed-head">
+        <h2 id="h-feed">Policy Publications Feed</h2>
+        <div class="tabs" role="group" aria-label="Show one kind of work">
+{{TABS}}
+        </div>
+      </div>
+      <div class="feed-body">
+        <nav class="timeline" aria-label="Jump to a year">
+{{TIMELINE}}
+        </nav>
+        <div class="years">
+{{FEED}}
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2026 {{NAME}} · {{LOCATION}}</footer>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
