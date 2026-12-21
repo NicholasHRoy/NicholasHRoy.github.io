@@ -45,12 +45,12 @@
   venue: Science
 
 # WORKING PAPERS
-# Forthcoming: no url yet, so it renders without a link. Add url and drop status once published.
 - title: "Industrial Decarbonization in Washington State: No-Cost Allocations and Policy Opportunities"
+  url: "https://www.rff.org/publications/reports/industrial-decarbonization-in-washington-state-no-cost-allocations-and-policy-opportunities/"
   year: 2026
+  date: 2026-12-21
   type: working-paper
   venue: RFF
-  status: forthcoming
 
 - title: "Considerations for Washington's Linkage Negotiations with California and Québec"
   url: "https://www.rff.org/publications/reports/considerations-for-washingtons-linkage-negotiations-with-california-and-quebec/"

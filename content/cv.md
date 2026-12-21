@@ -71,7 +71,7 @@ Peer Reviewed Journal Articles
 Research Reports / Working Papers
 ======
 <ul>
-  <li>2026: Hafstead M., Nehrkorn K., <strong>Roy N.</strong> "Industrial Decarbonization in Washington State: No-Cost Allocations and Policy Opportunities" (forthcoming)</li>
+  <li>2026: Hafstead M., Nehrkorn K., <strong>Roy N.</strong> "Industrial Decarbonization in Washington State: No-Cost Allocations and Policy Opportunities", <em>Resources for the Future</em> <a href="https://www.rff.org/publications/reports/industrial-decarbonization-in-washington-state-no-cost-allocations-and-policy-opportunities/">(link)</a></li>
   <li>2025: <strong>Roy N.</strong>, Russo S., Burtraw D. "Considerations for Washington's Linkage Negotiations with California and Québec", <em>Resources for the Future</em> <a href="https://www.rff.org/publications/reports/considerations-for-washingtons-linkage-negotiations-with-california-and-quebec/">(link)</a></li>
   <li>2025: Burtraw D., Palmer K., <strong>Roy N.</strong> "Policy Opportunities for Achieving Maryland's Clean Energy Goals", <em>Resources for the Future Working Paper</em> <a href="https://www.rff.org/publications/working-papers/policy-opportunities-for-achieving-marylands-clean-energy-goals/">(link)</a></li>
   <li>2024: Toman M., Krupnick A., Russo S., Burtraw D., Holmes B., <strong>Roy N.</strong> "Developing a Carbon Dioxide Removal Program in California", <em>Resources for the Future Working Paper</em> <a href="https://www.rff.org/publications/working-papers/developing-a-carbon-dioxide-removal-program-in-california/">(link)</a></li>
